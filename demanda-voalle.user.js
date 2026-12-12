@@ -14,14 +14,14 @@
 (() => {
   'use strict';
 
-  // ---- Seletores confirmados pelo print do DevTools ----
+  // ---- ----
   const SEL = {
     root: '.talk-customer-info',
     name: '.talk-customer-info-name',
     protocol: '.talk-customer-info-tracking-number',
     document: '.talk-customer-info-document-number',
   };
-  // ---- Rótulos do painel "Informações" (lado direito). Busca por texto, não por classe ----
+  // ---- DESENVOLVIDO POR LUZ AND NEAM GROUP ----
   const LABEL_PHONE = ['WhatsApp prioritário', 'Telefone prioritário', 'SMS prioritário'];
 
   const PLATFORMS = ['WPP', 'Telefone', 'Instagram', 'Facebook', 'E-mail', 'Chat site'];
@@ -40,7 +40,7 @@
     set: (k, v) => { try { GM_setValue(k, v); } catch {} },
   };
 
-  // ---------- leitura da página (funções puras sobre texto) ----------
+  
   const txt = (el) => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
 
   function parseProtocol(s) {
@@ -59,7 +59,7 @@
     return '';
   }
 
-  // Acha o valor ao lado de um rótulo exato no painel de informações.
+  
   function valueByLabel(labels) {
     const all = document.querySelectorAll('div, span, label, dt, p, strong, b');
     for (const label of labels) {
@@ -96,7 +96,7 @@
     ].join('\n');
   }
 
-  // ---------- UI em shadow DOM (não briga com o CSS da plataforma) ----------
+  // ---------- UI em shadow DOM FIZ PARA O PIPER NAO BUGAR A UI----------
   const host = document.createElement('div');
   host.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:2147483647;display:none';
   const sh = host.attachShadow({ mode: 'open' });
@@ -160,7 +160,7 @@ pre{white-space:pre-wrap;background:#fbe9e5;border-left:3px solid #c8371e;paddin
   }
   function render() { $('out').textContent = buildText(fields()); }
 
-  // Contrato fica guardado por CPF: cliente que volta já vem preenchido.
+  
   function contractMap() { return store.get('contracts', {}); }
 
   function fillFromPage(force) {
@@ -179,7 +179,7 @@ pre{white-space:pre-wrap;background:#fbe9e5;border-left:3px solid #c8371e;paddin
       $('who').textContent = [t.name, t.document].filter(Boolean).join(' · ');
       render();
     } else if (!$('cont').value && t.phone) {
-      $('cont').value = t.phone; // painel da direita às vezes carrega depois
+      $('cont').value = t.phone; 
       render();
     }
   }
@@ -209,7 +209,7 @@ pre{white-space:pre-wrap;background:#fbe9e5;border-left:3px solid #c8371e;paddin
   render();
   document.documentElement.appendChild(host);
 
-  // A plataforma é SPA: vigia troca de atendimento sem recarregar a página.
+  // A plataforma é SPA
   let tick = 0;
   const obs = new MutationObserver(() => {
     if (tick) return;
